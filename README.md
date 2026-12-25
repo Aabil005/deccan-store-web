@@ -28,3 +28,11 @@ python manage.py test
 ## Skills shown
 Django models/views/URLs/templates, HTML/CSS, forms and CSRF protection,
 session cart, database transactions, admin customisation, unit tests.
+
+## Who this is for
+Small sellers and students who want a simple, readable Django e-commerce
+starting point — product listing, cart, checkout and stock handling — that
+they can run locally, learn from, and adapt for their own shop.
+
+## Licence
+MIT — see [LICENSE](LICENSE).
