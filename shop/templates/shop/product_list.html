@@ -1,0 +1,12 @@
+{% extends "shop/base.html" %}{% block content %}
+<h1>Products</h1>
+<form method="get"><input name="q" value="{{ query }}" placeholder="Search products..."></form>
+<div class="grid">
+{% for p in products %}
+ <div class="card"><h3><a href="{% url 'product_detail' p.pk %}">{{ p.name }}</a></h3>
+ <p>{{ p.description|truncatewords:14 }}</p><p class="price">€{{ p.price }}</p>
+ <p>{% if p.in_stock %}{{ p.stock }} in stock{% else %}Out of stock{% endif %}</p>
+ {% if p.in_stock %}<form method="post" action="{% url 'add_to_cart' p.pk %}">{% csrf_token %}<button>Add to cart</button></form>{% endif %}
+ </div>
+{% empty %}<p>No products found.</p>{% endfor %}
+</div>{% endblock %}

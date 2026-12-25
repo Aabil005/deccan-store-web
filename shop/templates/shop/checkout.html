@@ -1,0 +1,8 @@
+{% extends "shop/base.html" %}{% block content %}
+<h1>Checkout</h1>
+<form method="post">{% csrf_token %}
+<label>Name<input name="name" required></label>
+<label>Phone<input name="phone" required></label>
+<label>Delivery address<textarea name="address" required></textarea></label>
+<button>Place order</button></form>
+{% endblock %}

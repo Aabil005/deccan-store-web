@@ -1,0 +1,6 @@
+{% extends "shop/base.html" %}{% block content %}
+<h1>{{ product.name }}</h1><p>{{ product.description }}</p>
+<p class="price">€{{ product.price }}</p>
+<p>{% if product.in_stock %}{{ product.stock }} in stock{% else %}Out of stock{% endif %}</p>
+{% if product.in_stock %}<form method="post" action="{% url 'add_to_cart' product.pk %}">{% csrf_token %}<button>Add to cart</button></form>{% endif %}
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "shop/base.html" %}{% block content %}
+<h1>Order placed 🎉</h1>
+<p>Thanks {{ order.customer_name }} — order #{{ order.pk }} totalling €{{ order.total }} is {{ order.status }}.</p>
+<a class="btn" href="{% url 'product_list' %}">Continue shopping</a>
+{% endblock %}
